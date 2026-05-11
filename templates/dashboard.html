@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ops Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* CSS khusus biar warna sidebar & brand mirip gambar */
+        .main-sidebar { background-color: #1e293b !important; }
+        .brand-link { background-color: #2563eb !important; color: #fff !important; border: none !important; }
+        .nav-link p, .nav-link i { color: #cbd5e1 !important; }
+        .nav-link.active { background-color: #3b82f6 !important; }
+        .nav-link.active p, .nav-link.active i { color: #fff !important; }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini">
+
+<div class="wrapper">
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link"><b>Operational Dashboard</b></a>
+            </li>
+        </ul>
+    </nav>
+
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link">
+            <i class="fas fa-chart-line mr-2 ml-3"></i>
+            <span class="brand-text font-weight-light">Invoice Monitor</span>
+        </a>
+
+        <div class="sidebar">
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-header">MAIN MENU</li>
+                    <li class="nav-item">
+                        <a href="/" class="nav-link active">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/invoices" class="nav-link">
+                            <i class="nav-icon fas fa-list"></i>
+                            <p>Invoice Table</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/add" class="nav-link">
+                            <i class="nav-icon fas fa-plus-circle"></i>
+                            <p>Add Invoice</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/export" class="nav-link">
+                            <i class="nav-icon fas fa-file-alt"></i>
+                            <p>Reports</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+    <div class="content-wrapper p-4">
+
+        <div class="content-header">
+            <h1>Invoice KPI Dashboard</h1>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-4">
+
+                <div class="small-box bg-primary">
+
+                    <div class="inner">
+                        <h3>{{ total }}</h3>
+                        <p>Total Invoice</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="small-box bg-warning">
+
+                    <div class="inner">
+                        <h3>{{ pending }}</h3>
+                        <p>Pending Invoice</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="small-box bg-success">
+
+                    <div class="inner">
+                        <h3>{{ approved }}</h3>
+                        <p>Approved Invoice</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3 class="card-title">Invoice Analytics</h3>
+            </div>
+
+            <div class="card-body">
+                <canvas id="invoiceChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+<script>
+
+const ctx = document.getElementById('invoiceChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Pending', 'Approved'],
+        datasets: [{
+            label: 'Invoice Status',
+            data: [{{ pending }}, {{ approved }}]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
